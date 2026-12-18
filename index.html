@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Satisfaction Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>😊 Customer Satisfaction Predictor</h1>
+      <p>Enter the customer's experience details and predict how satisfied they are.</p>
+    </header>
+
+    <form id="predict-form">
+      <label>Product Quality: <span id="product-val">5</span>/10</label>
+      <input type="range" id="product" min="1" max="10" value="5" />
+
+      <label>Service Quality: <span id="service-val">5</span>/10</label>
+      <input type="range" id="service" min="1" max="10" value="5" />
+
+      <label>Delivery Speed: <span id="delivery-val">5</span>/10</label>
+      <input type="range" id="delivery" min="1" max="10" value="5" />
+
+      <label>Price Value (is it worth the money?): <span id="price-val">5</span>/10</label>
+      <input type="range" id="price" min="1" max="10" value="5" />
+
+      <label>Support Response Time (in hours)</label>
+      <input type="number" id="support" min="0" max="72" value="12" required />
+
+      <label>Did the customer face any problem?</label>
+      <select id="problem">
+        <option value="no">No problem</option>
+        <option value="resolved">Yes, and it was resolved</option>
+        <option value="unresolved">Yes, and it is NOT resolved</option>
+      </select>
+
+      <button type="submit">Predict Satisfaction</button>
+    </form>
+
+    <div id="result" class="result hidden">
+      <h2 id="result-label"></h2>
+      <div class="bar-bg"><div id="bar" class="bar"></div></div>
+      <p id="result-score"></p>
+      <p id="result-tip"></p>
+    </div>
+
+    <footer>
+      <small>Demo project. The prediction uses a simple formula, not real machine learning.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
